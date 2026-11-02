@@ -34,7 +34,7 @@ try {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: 'Next Scale <onboarding@resend.dev>',
+          from: 'Next Scale <leads@nextscalemarketing.org>',
           to: ['shadekaiser10@gmail.com'],
           subject: `New Next Scale Lead: ${business_name}`,
           text: [
