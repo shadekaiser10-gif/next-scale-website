@@ -18,6 +18,50 @@ exports.handler = async (event) => {
   try {
     const res=await fetch(`${url.replace(/\/$/,'')}/rest/v1/leads`,{method:'POST',headers:{'apikey':key,'Authorization':`Bearer ${key}`,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({full_name,email,phone,business_name,industry,social_link,ad_budget,booking_status:'pending'})});
     if(!res.ok){ console.error('Supabase insert failed',res.status, (await res.text()).slice(0,500));return json(502,{error:'Could not save your information. Please try again.'}); }
+    
+try {
+  const resendKey = process.env.RESEND_API_KEY;
+
+  if (!resendKey) {
+    console.error('RESEND_API_KEY is missing');
+  } else {
+    const emailResponse = await fetch(
+      'https://api.resend.com/emails',
+      {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${resendKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: 'Next Scale <onboarding@resend.dev>',
+          to: ['shadekaiser10@gmail.com'],
+          subject: `New Next Scale Lead: ${business_name}`,
+          text: [
+            `Name: ${full_name}`,
+            `Email: ${email}`,
+            `Phone: ${phone}`,
+            `Business: ${business_name}`,
+            `Industry: ${industry}`,
+            `Social Profile: ${social_link}`,
+            `Ad Budget: ${body.ad_budget || 'Not provided'}`
+          ].join('\n')
+        })
+      }
+    );
+
+    if (!emailResponse.ok) {
+      console.error(
+        'Resend notification failed',
+        emailResponse.status,
+        (await emailResponse.text()).slice(0, 500)
+      );
+    }
+  }
+} catch (emailError) {
+  console.error('Email notification error', emailError.message);
+}
+
     return json(200,{ok:true});
   } catch(err) { console.error('Lead submission failed',err.message);return json(502,{error:'Connection error. Please try again.'}); }
 };
