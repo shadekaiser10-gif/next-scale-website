@@ -4,7 +4,7 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405,{error:'Method not allowed'});
   if ((event.body||'').length > 12000) return json(413,{error:'Request too large'});
   const origin = event.headers.origin || event.headers.Origin;
-  if (origin && !['https://nextscalemarketing.netlify.app'].includes(origin)) return json(403,{error:'Invalid origin'});
+  if (origin && !['https://nextscalemarketing.org', 'https://www.nextscalemarketing.org', 'https://nextscalemarketing.netlify.app'].includes(origin)) return json(403,{error:'Invalid origin'});
   let body;
   try { body=JSON.parse(event.body||'{}'); } catch { return json(400,{error:'Invalid form data'}); }
   if (body.website_confirm) return json(200,{ok:true}); // bot honeypot
