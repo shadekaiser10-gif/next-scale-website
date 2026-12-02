@@ -1,0 +1,3 @@
+[build]
+  # Always build. Netlify's change check misses edits because the site folder name has a space in it.
+  ignore = "exit 1"
