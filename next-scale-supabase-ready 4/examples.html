@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Example Facebook and Instagram ads Next Scale builds for local service businesses: auto detailing, window cleaning, junk removal and gyms.">
+<title>Example Ads | Next Scale</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#f8fbff;background:#070b15}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px;text-decoration:none}
+.logo span{color:#4c8dff}
+.head-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.head-link{color:#cfe0ff;text-decoration:none;font-weight:700}
+.btn{display:inline-block;border:0;border-radius:10px;background:#3478ff;color:#fff;padding:15px 23px;text-decoration:none;font-weight:750}
+.intro{text-align:center;padding:60px 0 30px;background:radial-gradient(ellipse at top,#14295a 0%,#070b15 70%)}
+.eyebrow{color:#86b4ff;letter-spacing:2px;font-size:12px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(34px,5.5vw,56px);letter-spacing:-2px;line-height:1.08;margin:16px auto;max-width:800px}
+p{color:#aab8d0;line-height:1.7}
+.intro p{max-width:640px;margin:0 auto}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:30px 0 10px}
+.tab{border:1px solid #2d4f8f;background:#0f1828;color:#cfe0ff;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:#3478ff;border-color:#3478ff;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:34px;padding:30px 0 40px}
+.item{display:flex;flex-direction:column;gap:16px}
+.item.hidden{display:none}
+.why{background:#111a2c;border:1px solid #253553;border-radius:14px;padding:18px 20px}
+.why h3{margin:0 0 6px;font-size:16px}
+.why p{margin:0;font-size:15px}
+/* ad card */
+.ad{background:#fff;color:#1c1e21;border-radius:14px;width:100%;max-width:460px;margin:0 auto;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.ad-top{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.ad-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.ad-name{font-weight:700;font-size:15px}
+.ad-meta{font-size:12px;color:#65676b}
+.ad-copy{padding:0 14px 12px;font-size:15px;line-height:1.45}
+.ad-img{position:relative;display:block;width:100%;aspect-ratio:400/240;background:#ddd}
+.ad-img svg{display:block;width:100%;height:100%}
+.ad-cta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#f0f2f5}
+.ad-cta small{display:block;color:#65676b;font-size:12px}
+.ad-cta b{font-size:15px;display:block;color:#1c1e21}
+.ad-btn{background:#e4e6eb;border-radius:6px;padding:9px 14px;font-weight:700;font-size:14px;color:#1c1e21;white-space:nowrap}
+.note{text-align:center;color:#8da0bd;font-size:13px;margin:0 0 30px}
+.cta{background:linear-gradient(135deg,#12284f,#0d1a33);border:1px solid #2d4f8f;border-radius:22px;padding:40px;text-align:center;margin:20px 0 70px}
+.cta h2{font-size:clamp(28px,4vw,38px);letter-spacing:-1px;margin:8px 0 10px}
+.cta p{max-width:600px;margin:0 auto 22px}
+footer{border-top:1px solid #22304a;padding:28px 0;color:#8da0bd;font-size:13px;line-height:1.8}
+footer a{color:#a6c4ff}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.cta{padding:28px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/">NEXT<span>SCALE</span></a>
+    <div class="head-right">
+      <a class="head-link" href="/">Home</a>
+      <a class="btn" href="/#book">Book a Free Call</a>
+    </div>
+  </header>
+</div>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="eyebrow">Example ads</div>
+    <h1>What your ads could look like</h1>
+    <p>A few example ads in the style we build for local service businesses. On your free call, we'll show you one made for your business, your services and your town.</p>
+    <div class="tabs" role="tablist" aria-label="Filter example ads">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">All</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="detailing">Detailing</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="windows">Window Cleaning</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="junk">Junk Removal</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="gym">Gyms</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- DETAILING -->
+    <div class="item" data-cat="detailing">
+      <div class="ad" role="img" aria-label="Example Facebook ad for a mobile detailing business">
+        <div class="ad-top">
+          <div class="ad-avatar" style="background:linear-gradient(135deg,#0b1f4d,#2f6bff)">MF</div>
+          <div><div class="ad-name">Mirror Finish Mobile Detailing</div><div class="ad-meta">Sponsored · 🌎</div></div>
+        </div>
+        <div class="ad-copy">Road salt is eating your paint right now 🧂🚗 We come to your driveway and get it showroom clean, inside and out. Winter packages open this week in Stevens Point.</div>
+        <div class="ad-img">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1633"/><stop offset="1" stop-color="#1d3f8f"/></linearGradient>
+              <linearGradient id="dcar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d4d"/><stop offset=".55" stop-color="#c2121f"/><stop offset="1" stop-color="#6e0710"/></linearGradient>
+              <linearGradient id="dglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#3a6a9e"/></linearGradient>
+            </defs>
+            <rect width="400" height="240" fill="url(#dsky)"/>
+            <rect y="178" width="400" height="62" fill="#0c1426"/>
+            <ellipse cx="200" cy="190" rx="150" ry="10" fill="#000" opacity=".45"/>
+            <path d="M70 172 L78 140 Q84 128 100 126 L140 122 L172 96 Q182 88 198 88 L262 88 Q280 88 292 100 L318 124 L338 130 Q352 134 352 148 L352 172 Z" fill="url(#dcar)"/>
+            <path d="M150 122 L178 100 Q184 95 196 95 L228 95 L228 122 Z" fill="url(#dglass)"/>
+            <path d="M236 95 L262 95 Q274 95 282 103 L300 122 L236 122 Z" fill="url(#dglass)"/>
+            <path d="M84 140 Q200 128 340 138" stroke="#ffd1d1" stroke-width="3" fill="none" opacity=".7"/>
+            <circle cx="122" cy="174" r="22" fill="#111"/><circle cx="122" cy="174" r="11" fill="#9aa3b2"/>
+            <circle cx="300" cy="174" r="22" fill="#111"/><circle cx="300" cy="174" r="11" fill="#9aa3b2"/>
+            <g fill="#fff">
+              <path d="M110 70 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4 z" opacity=".95"/>
+              <path d="M330 60 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 z" opacity=".85"/>
+              <path d="M262 108 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z"/>
+            </g>
+            <rect x="16" y="16" width="168" height="34" rx="8" fill="#000" opacity=".55"/>
+            <text x="28" y="39" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="800" fill="#fff">WE COME TO YOU</text>
+          </svg>
+        </div>
+        <div class="ad-cta"><div><small>MIRRORFINISHDETAIL.COM</small><b>Book your winter detail</b></div><span class="ad-btn">Book Now</span></div>
+      </div>
+      <div class="why"><h3>Why it works</h3><p>Leads with a problem owners feel right now (winter salt), makes the convenience clear (we come to you), and gives one easy action.</p></div>
+    </div>
+
+    <!-- WINDOW CLEANING -->
+    <div class="item" data-cat="windows">
+      <div class="ad" role="img" aria-label="Example Facebook ad for a window cleaning business">
+        <div class="ad-top">
+          <div class="ad-avatar" style="background:linear-gradient(135deg,#0a7cc2,#5fd0ff)">CV</div>
+          <div><div class="ad-name">Clear View Window Co.</div><div class="ad-meta">Sponsored · 🌎</div></div>
+        </div>
+        <div class="ad-copy">Can't remember the last time you could actually see out your windows? 🏡 Streak-free inside and out, screens and tracks included. Get a free quote in 60 seconds.</div>
+        <div class="ad-img">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#d9f2ff"/></linearGradient>
+              <linearGradient id="wpane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f8ff"/><stop offset=".5" stop-color="#9fd6f5"/><stop offset="1" stop-color="#5aa9d6"/></linearGradient>
+            </defs>
+            <rect width="400" height="240" fill="url(#wsky)"/>
+            <rect x="40" y="70" width="320" height="170" fill="#f4efe6"/>
+            <polygon points="20,74 200,10 380,74" fill="#4a5568"/>
+            <g>
+              <rect x="70" y="100" width="110" height="110" fill="#fff" stroke="#e2dccf" stroke-width="6"/>
+              <rect x="78" y="108" width="44" height="44" fill="#8a8f80" opacity=".55"/>
+              <rect x="128" y="108" width="44" height="44" fill="#8a8f80" opacity=".55"/>
+              <rect x="78" y="158" width="44" height="44" fill="#8a8f80" opacity=".55"/>
+              <rect x="128" y="158" width="44" height="44" fill="#8a8f80" opacity=".55"/>
+              <rect x="220" y="100" width="110" height="110" fill="#fff" stroke="#e2dccf" stroke-width="6"/>
+              <rect x="228" y="108" width="44" height="44" fill="url(#wpane)"/>
+              <rect x="278" y="108" width="44" height="44" fill="url(#wpane)"/>
+              <rect x="228" y="158" width="44" height="44" fill="url(#wpane)"/>
+              <rect x="278" y="158" width="44" height="44" fill="url(#wpane)"/>
+              <path d="M234 146 L262 114" stroke="#fff" stroke-width="5" opacity=".8"/>
+              <path d="M284 196 L314 162" stroke="#fff" stroke-width="5" opacity=".8"/>
+            </g>
+            <g transform="translate(176 120) rotate(-18)">
+              <rect x="0" y="0" width="70" height="10" rx="3" fill="#1f2937"/>
+              <rect x="30" y="10" width="10" height="46" rx="4" fill="#f59e0b"/>
+            </g>
+            <g fill="#fff"><path d="M330 120 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 z"/><path d="M250 90 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z"/></g>
+            <rect x="70" y="20" width="98" height="26" rx="6" fill="#000" opacity=".55"/><text x="82" y="38" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="800" fill="#fff">BEFORE</text>
+            <rect x="232" y="20" width="98" height="26" rx="6" fill="#0a7cc2"/><text x="250" y="38" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="800" fill="#fff">AFTER</text>
+          </svg>
+        </div>
+        <div class="ad-cta"><div><small>CLEARVIEWWINDOW.CO</small><b>Free quote in 60 seconds</b></div><span class="ad-btn">Get Quote</span></div>
+      </div>
+      <div class="why"><h3>Why it works</h3><p>Before-and-after visuals sell window cleaning on their own. The copy names extras (screens, tracks) that make the price feel worth it.</p></div>
+    </div>
+
+    <!-- JUNK REMOVAL -->
+    <div class="item" data-cat="junk">
+      <div class="ad" role="img" aria-label="Example Facebook ad for a junk removal business">
+        <div class="ad-top">
+          <div class="ad-avatar" style="background:linear-gradient(135deg,#166534,#22c55e)">HH</div>
+          <div><div class="ad-name">Haul Heroes Junk Removal</div><div class="ad-meta">Sponsored · 🌎</div></div>
+        </div>
+        <div class="ad-copy">That pile in the garage isn't going anywhere on its own 😅 Couches, appliances, yard waste, whole cleanouts. Text us a photo and get an upfront price today.</div>
+        <div class="ad-img">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="400" height="240" fill="#e8f5e9"/>
+            <rect y="190" width="400" height="50" fill="#9ca3af"/>
+            <rect x="0" y="40" width="170" height="150" fill="#d6d3d1"/>
+            <rect x="14" y="62" width="142" height="128" fill="#57534e"/>
+            <rect x="26" y="140" width="56" height="34" rx="6" fill="#92400e"/><rect x="22" y="132" width="64" height="12" rx="5" fill="#b45309"/>
+            <rect x="92" y="118" width="40" height="56" fill="#e5e7eb" stroke="#9ca3af"/><rect x="98" y="126" width="28" height="6" fill="#9ca3af"/>
+            <rect x="40" y="104" width="36" height="28" fill="#d97706"/><rect x="44" y="84" width="28" height="22" fill="#f59e0b"/>
+            <g transform="translate(188 108)">
+              <rect x="0" y="22" width="120" height="58" rx="4" fill="#16a34a"/>
+              <rect x="0" y="16" width="120" height="8" fill="#15803d"/>
+              <path d="M120 40 L160 40 Q176 40 182 56 L190 80 L120 80 Z" fill="#22c55e"/>
+              <path d="M128 46 L158 46 Q168 46 172 56 L176 64 L128 64 Z" fill="#bfe3ff"/>
+              <rect x="10" y="0" width="30" height="22" fill="#78350f"/><rect x="46" y="4" width="26" height="18" fill="#a16207"/><rect x="78" y="-6" width="34" height="28" rx="4" fill="#475569"/>
+              <circle cx="32" cy="84" r="16" fill="#111"/><circle cx="32" cy="84" r="7" fill="#9ca3af"/>
+              <circle cx="158" cy="84" r="16" fill="#111"/><circle cx="158" cy="84" r="7" fill="#9ca3af"/>
+              <text x="14" y="58" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="900" fill="#fff">HAUL HEROES</text>
+            </g>
+            <rect x="196" y="18" width="186" height="34" rx="8" fill="#000" opacity=".6"/>
+            <text x="208" y="41" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="800" fill="#fff">GONE IN ONE TRIP</text>
+          </svg>
+        </div>
+        <div class="ad-cta"><div><small>HAULHEROESJUNK.COM</small><b>Text a photo, get a price</b></div><span class="ad-btn">Send Message</span></div>
+      </div>
+      <div class="why"><h3>Why it works</h3><p>"Text us a photo" is the easiest possible first step, and an upfront price removes the biggest worry people have about junk removal.</p></div>
+    </div>
+
+    <!-- GYM -->
+    <div class="item" data-cat="gym">
+      <div class="ad" role="img" aria-label="Example Facebook ad for a local gym">
+        <div class="ad-top">
+          <div class="ad-avatar" style="background:linear-gradient(135deg,#9a3412,#f97316)">IF</div>
+          <div><div class="ad-name">Iron Forge Fitness</div><div class="ad-meta">Sponsored · 🌎</div></div>
+        </div>
+        <div class="ad-copy">New year, same excuses? Not this time 💪 Try us free for 7 days. Coaches who learn your name, no crowds, open 24/7. Only 25 trial spots this month.</div>
+        <div class="ad-img">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1917"/><stop offset="1" stop-color="#431407"/></linearGradient></defs>
+            <rect width="400" height="240" fill="url(#gbg)"/>
+            <rect y="196" width="400" height="44" fill="#0c0a09"/>
+            <g opacity=".18" stroke="#fb923c" stroke-width="2"><path d="M0 60 H400"/><path d="M0 120 H400"/></g>
+            <g transform="translate(60 150)">
+              <rect x="0" y="-26" width="16" height="52" rx="4" fill="#78716c"/><rect x="18" y="-36" width="18" height="72" rx="4" fill="#44403c"/>
+              <rect x="36" y="-6" width="148" height="12" rx="5" fill="#d6d3d1"/>
+              <rect x="184" y="-36" width="18" height="72" rx="4" fill="#44403c"/><rect x="204" y="-26" width="16" height="52" rx="4" fill="#78716c"/>
+            </g>
+            <g transform="translate(316 148)">
+              <path d="M-16 -34 Q-16 -54 0 -54 Q16 -54 16 -34" stroke="#f97316" stroke-width="9" fill="none"/>
+              <circle cx="0" cy="0" r="34" fill="#f97316"/>
+              <rect x="-30" y="28" width="60" height="10" rx="4" fill="#c2410c"/>
+              <text x="-13" y="8" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="900" fill="#1c1917">16</text>
+            </g>
+            <text x="24" y="58" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="900" fill="#fff">7 DAYS FREE</text>
+            <text x="24" y="86" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#fdba74">Only 25 trial spots this month</text>
+          </svg>
+        </div>
+        <div class="ad-cta"><div><small>IRONFORGEFIT.COM</small><b>Claim your free week</b></div><span class="ad-btn">Sign Up</span></div>
+      </div>
+      <div class="why"><h3>Why it works</h3><p>A free trial with a real limit gives people a reason to act now, and the copy answers the top fears about joining a gym (crowds, feeling lost).</p></div>
+    </div>
+
+  </div>
+  <p class="note">These are example concepts with made-up business names, to show the style we use. Your ads are built around your real business, photos and offer.</p>
+
+  <section class="cta">
+    <div class="eyebrow">Your turn</div>
+    <h2>Want to see one made for your business?</h2>
+    <p>Book a free call. We'll make a sample ad for your business and walk you through it, with no cost and no obligation.</p>
+    <a class="btn" href="/#book">Book Your Free Ad Review Call →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © <span id="year"></span> Next Scale Marketing · 209 Division Street, Stevens Point, WI · <a href="tel:+17153404133">(715) 340-4133</a> · <a href="mailto:shade@nextscalemarketing.org">shade@nextscalemarketing.org</a> · <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+document.querySelectorAll('.tab').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    var f = tab.getAttribute('data-filter');
+    document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+    document.querySelectorAll('.item').forEach(function (it) { it.classList.toggle('hidden', f !== 'all' && it.getAttribute('data-cat') !== f); });
+  });
+});
+</script>
+</body>
+</html>
