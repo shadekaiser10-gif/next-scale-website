@@ -197,7 +197,7 @@ footer a{color:#a6c4ff}
     <div>
       <div class="eyebrow">Free ad review call</div>
       <h2>Book a free call. We'll bring a sample ad.</h2>
-      <p>Tell us a little about your business and pick a time. We'll make a sample ad for your business and walk you through it on the call.</p>
+      <p>Pick a time that works for you. We'll make a sample ad for your business and walk you through it on the call.</p>
       <ul class="checks">
         <li>About 20 minutes, by phone</li>
         <li>No cost, no obligation</li>
@@ -206,38 +206,10 @@ footer a{color:#a6c4ff}
       <div class="contact-line">Rather talk now? Call or text <a href="tel:+17153404133">(715) 340-4133</a></div>
     </div>
     <div class="panel">
-      <form id="lead">
-        <div class="field" aria-hidden="true" style="position:absolute;left:-10000px"><label for="website_confirm">Leave this blank</label><input id="website_confirm" name="website_confirm" tabindex="-1" autocomplete="off"></div>
-        <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
-        <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="business">Business name *</label><input id="business" name="business" required></div>
-        <div class="field"><label for="industry">Type of business *</label>
-          <select id="industry" name="industry" required>
-            <option value="" disabled selected>Choose one</option>
-            <option>Auto / mobile detailing</option>
-            <option>Window cleaning</option>
-            <option>Junk removal</option>
-            <option>Landscaping / hardscape</option>
-            <option>Lawn care / snow removal</option>
-            <option>Power washing</option>
-            <option>Fertilization</option>
-            <option>Gym / fitness</option>
-            <option>Other service business</option>
-          </select>
-        </div>
-        <div class="field"><label for="social">Facebook, Instagram or website link *</label><input id="social" name="social" type="text" inputmode="url" placeholder="facebook.com/yourbusiness" required></div>
-        <label style="display:flex;align-items:start;gap:9px;font-size:13px;color:#d8e3f7"><input id="consent" style="width:auto;margin-top:3px" type="checkbox" required> <span>Next Scale may contact me by phone, text or email about my call and sample ad. *</span></label>
-        <button class="btn" style="width:100%;margin-top:22px" type="submit">Continue to Pick a Time →</button>
-        <small>We only use your info to set up your call, make your sample ad and follow up with you. See our <a href="privacy.html">privacy policy</a>.</small>
-        <p id="form-error" role="alert" style="color:#ffb8b8;display:none"></p>
-        <div id="result" role="status" aria-live="polite">
-          <h3 style="margin-top:0">Got it! Now pick a time.</h3>
-          <p>Pick a time for your free call. We'll have your sample ad ready to go over.</p>
-          <a class="btn" style="width:100%;text-align:center" href="https://calendar.app.google/W5zHJtSNfn6GiZPY8" target="_blank" rel="noopener noreferrer">Pick a Time →</a>
-          <small>Or call/text <a href="tel:+17153404133">(715) 340-4133</a>.</small>
-        </div>
-      </form>
+      <h3 style="margin-top:0">Pick a time for your free call</h3>
+      <p>Choose a time that works for you. We'll have your sample ad ready to go over.</p>
+      <a class="btn" style="width:100%;text-align:center" href="https://calendar.app.google/W5zHJtSNfn6GiZPY8" target="_blank" rel="noopener noreferrer">Pick a Time →</a>
+      <small>Have a question first? Send us a message using the chat button in the corner, or call <a href="tel:+17153404133">(715) 340-4133</a>.</small>
     </div>
   </section>
 </main>
@@ -251,42 +223,6 @@ footer a{color:#a6c4ff}
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-const BOOKING_URL = 'https://calendar.app.google/W5zHJtSNfn6GiZPY8';
-document.getElementById('lead').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  const form = this, btn = form.querySelector('button[type=submit]'), error = document.getElementById('form-error');
-  error.style.display = 'none';
-  btn.disabled = true;
-  btn.textContent = 'Sending…';
-  let social = document.getElementById('social').value.trim();
-  if (social && !/^https?:\/\//i.test(social)) social = 'https://' + social;
-  const data = {
-    full_name: document.getElementById('name').value,
-    email: document.getElementById('email').value,
-    phone: document.getElementById('phone').value,
-    business_name: document.getElementById('business').value,
-    industry: document.getElementById('industry').value,
-    social_link: social,
-    ad_budget: '',
-    consent: document.getElementById('consent').checked,
-    website_confirm: document.getElementById('website_confirm').value
-  };
-  try {
-    const response = await fetch('/.netlify/functions/save-lead', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
-    const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error(result.error || 'Unable to send.');
-    const panel = document.getElementById('result');
-    panel.style.display = 'block';
-    panel.scrollIntoView({behavior: 'smooth', block: 'start'});
-    btn.textContent = 'Sent ✓';
-    window.open(BOOKING_URL, '_blank', 'noopener');
-  } catch (err) {
-    error.textContent = err.message || 'Something went wrong. Please try again, or call/text (715) 340-4133.';
-    error.style.display = 'block';
-    btn.disabled = false;
-    btn.textContent = 'Continue to Pick a Time →';
-  }
-});
 </script>
 </body>
 </html>
